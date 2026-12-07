@@ -301,6 +301,13 @@ export default function AdminPanel() {
                         <td className="px-4 py-3">
                           <p className="text-sm font-medium text-gray-800 line-clamp-1">{prob.title}</p>
                           <p className="text-xs text-gray-400">{prob.userName}</p>
+                          <div className="flex flex-wrap items-center gap-2 mt-1">
+                            <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${prob.aiReviewStatus === 'verified' ? 'bg-green-100 text-green-700' : prob.aiReviewStatus === 'not_relevant' ? 'bg-red-100 text-red-700' : prob.aiReviewStatus === 'needs_review' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'}`}>
+                              {prob.aiReviewStatus === 'verified' ? 'AI যাচাই: প্রাসঙ্গিক' : prob.aiReviewStatus === 'not_relevant' ? 'AI যাচাই: অপ্রাসঙ্গিক' : prob.aiReviewStatus === 'needs_review' ? 'AI যাচাই: পর্যালোচনা দরকার' : 'AI যাচাই হয়নি'}
+                            </span>
+                            {prob.imageUrl && <a href={prob.imageUrl} target="_blank" rel="noreferrer" className="text-[11px] text-[#006A4E] underline">ছবি দেখুন</a>}
+                          </div>
+                          {prob.aiReviewReason && <p className="text-xs text-gray-500 mt-1 max-w-xs">{prob.aiReviewReason}</p>}
                         </td>
                         <td className="px-4 py-3 hidden sm:table-cell">
                           <span className="text-sm">{cat?.icon} {cat?.label}</span>

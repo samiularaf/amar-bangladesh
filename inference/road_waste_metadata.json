@@ -1,0 +1,20 @@
+{
+    "project_name": "Road Object & Waste Detection",
+    "model_architecture": "EfficientNetB0 (Transfer Learning)",
+    "input_shape": [
+        224,
+        224,
+        3
+    ],
+    "classes": [
+        "Broken Road",
+        "Plastic Bottle",
+        "paper",
+        "trash"
+    ],
+    "num_classes": 4,
+    "test_accuracy": 0.9622425436973572,
+    "test_loss": 0.11724644154310226,
+    "epochs_trained": 10,
+    "best_val_accuracy": 0.9873272180557251
+}

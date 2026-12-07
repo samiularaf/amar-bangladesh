@@ -123,6 +123,12 @@ export default function SubmitProblem() {
           </div>
           <h2 className="text-2xl font-bold text-gray-800 mb-2">সমস্যা জমা হয়েছে!</h2>
           <p className="text-gray-500 mb-4">আপনার সমস্যাটি সফলভাবে রেকর্ড করা হয়েছে।</p>
+          {success.problem?.ai_review_status && success.problem.ai_review_status !== 'not_checked' && (
+            <div className={`rounded-xl p-3 mb-4 text-sm ${success.problem.ai_review_status === 'verified' ? 'bg-green-50 text-green-800' : success.problem.ai_review_status === 'not_relevant' ? 'bg-amber-50 text-amber-800' : 'bg-gray-50 text-gray-700'}`}>
+              {success.problem.ai_review_status === 'verified' ? 'AI ছবিটিকে নির্বাচিত সমস্যার সঙ্গে প্রাসঙ্গিক হিসেবে যাচাই করেছে।' : success.problem.ai_review_status === 'not_relevant' ? 'AI ছবিটিকে সমস্যার সঙ্গে মেলাতে পারেনি। অ্যাডমিন রিপোর্টটি পর্যালোচনা করবেন।' : 'AI নিশ্চিত হতে পারেনি। অ্যাডমিন রিপোর্টটি পর্যালোচনা করবেন।'}
+              {success.problem.ai_review_reason && <p className="mt-1 text-xs opacity-80">{success.problem.ai_review_reason}</p>}
+            </div>
+          )}
           <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
             <div className="flex items-center justify-center gap-2">
               <Star size={20} className="text-yellow-500" />
