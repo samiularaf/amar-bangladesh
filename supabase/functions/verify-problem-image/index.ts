@@ -39,7 +39,7 @@ Deno.serve(async (request) => {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-Key": modelApiKey },
       body: JSON.stringify({ category, image_base64: btoa(binary) }),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(90000),
     });
     if (!response.ok) return json({ error: "Model inference unavailable" }, 502);
     const result = await response.json();
