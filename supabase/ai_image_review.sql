@@ -20,3 +20,6 @@ create function public.problem_with_counts() returns table (
   group by p.id,pr.name;
 $$;
 grant execute on function public.problem_with_counts() to authenticated;
+
+-- Refresh PostgREST's schema cache so the new columns are visible immediately.
+notify pgrst, 'reload schema';
